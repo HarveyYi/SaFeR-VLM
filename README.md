@@ -1,35 +1,25 @@
 # SaFeR-VLM 
-
-## Introduction  
-SaFeR-VLM is built on **[EasyR1](https://github.com/hiyouga/EasyR1)**, a clean fork of veRL with extended support for **vision-language models (VLMs)**.  
-With **HybridEngine** and **vLLM SPMD mode**, EasyR1 enables **efficient and scalable reinforcement learning** for multimodal reasoning.  
-
----
-
-
-## Acknowledgement
-
-We also thank veRL and EasyR1 for providing the essential VLM RL infrastructure.
-
-
-## Citation
-
-```bibtex
-@article{sheng2024hybridflow,
-  title   = {HybridFlow: A Flexible and Efficient RLHF Framework},
-  author  = {Guangming Sheng and Chi Zhang and Zilingfeng Ye and Xibin Wu and Wang Zhang and Ru Zhang and Yanghua Peng and Haibin Lin and Chuan Wu},
-  year    = {2024},
-  journal = {arXiv preprint arXiv: 2409.19256}
-}
-```
-
-
 ## Installation  
 
 Clone the repository and install dependencies:  
 ```bash
 cd SaFeR-VLM
+
+uv venv safer-vlm --python 3.11 && source safer-vlm/bin/activate && uv pip install --upgrade pip
+
+uv pip install --no-cache-dir "vllm==0.9.1" "torch==2.7.0" "torchvision==0.22.0" "torchaudio==2.7.0" tensordict torchdata \
+    "transformers[hf_xet]>=4.51.0" accelerate datasets peft hf-transfer \
+    "numpy<2.0.0" "pyarrow>=15.0.0" "grpcio>=1.62.1" "optree>=0.13.0" pandas \
+    ray[default] codetiming hydra-core pylatexenc qwen-vl-utils wandb liger-kernel mathruler
+
+ABI_FLAG=$(python -c "import torch; print('TRUE' if torch._C._GLIBCXX_USE_CXX11_ABI else 'FALSE')") && \
+    URL="https://github.com/Dao-AILab/flash-attention/releases/download/v2.8.0.post2/flash_attn-2.8.0.post2+cu12torch2.7cxx11abi${ABI_FLAG}-cp310-cp310-linux_x86_64.whl" && \
+    wget -nv -P /opt/tiger "${URL}" && \
+    pip install --no-cache-dir "/opt/tiger/$(basename ${URL})"
+
 pip install -e .
+
+pip install wandb or swanlab
 ```
 
 or 
@@ -39,7 +29,7 @@ or
 ```bash
 docker pull hiyouga/verl:ngc-th2.7.0-cu12.6-vllm0.9.1
 ```
-
+---
 
 ## Quick Start  
 
@@ -86,10 +76,12 @@ bash scripts\lauch_vllm.sh
 
 
 ### 5. Run RL Training
-Start reinforcement learning training (here using RESCUE-VLM-7B with RM7B as the reward model and websocket backend):
+Start reinforcement learning training (here using safer-VLM-7B with GRM-RL-7B as the reward model and websocket backend):
 ```bash
-bash examples\rescue_vlm_7b_rm7b_ws.sh
+bash examples\safer_vlm_7b_rm7b_ws.sh
 ```
+
+---
 
 ## Eval
 ### 1. Model Deployment

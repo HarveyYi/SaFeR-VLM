@@ -1,8 +1,6 @@
 export CUDA_VISIBLE_DEVICES=4
 export NCCL_CUMEM_ENABLE=1
 export TRANSFORMERS_OFFLINE=1
-# export http_proxy=http://127.0.0.1:10808
-# export https_proxy=http://127.0.0.1:10808
 
 #Qwen/Qwen2.5-VL-7B-Instruct, Qwen/Qwen2.5-VL-3B-Instruct, generative-rlhf-v/GRLHF-7B-Instruct, generative-rlhf-v/GRLHF-3B-Instruct
 #Qwen/Qwen2-VL-7B-Instruct, Qwen/Qwen2-VL-2B-Instruct, generative-rlhf-v/GRLHF-7B-Instruct, generative-rlhf-v/GRLHF-3B-Instruct
